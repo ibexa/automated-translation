@@ -24,7 +24,7 @@ final class ImageAssetFieldEncoder implements FieldEncoderInterface
 {
     public function canEncode(Field $field): bool
     {
-        $value = $field->value;
+        $value = $field->getValue();
 
         return $value instanceof ImageAssetValue
             && $value->destinationContentId !== null
@@ -40,7 +40,7 @@ final class ImageAssetFieldEncoder implements FieldEncoderInterface
     public function encode(Field $field): string
     {
         /** @var ImageAssetValue $value */
-        $value = $field->value;
+        $value = $field->getValue();
 
         return (string) $value->alternativeText;
     }

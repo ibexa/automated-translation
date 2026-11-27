@@ -22,7 +22,11 @@ final class ImageFieldEncoder implements FieldEncoderInterface
 {
     public function canEncode(Field $field): bool
     {
-        return $field->value instanceof ImageValue && !$field->value->isAlternativeTextEmpty();
+        $value = $field->getValue();
+
+        return $value instanceof ImageValue
+            && ($value->id !== null || $value->inputUri !== null)
+            && !$value->isAlternativeTextEmpty();
     }
 
     public function canDecode(string $type): bool
@@ -33,7 +37,7 @@ final class ImageFieldEncoder implements FieldEncoderInterface
     public function encode(Field $field): string
     {
         /** @var ImageValue $value */
-        $value = $field->value;
+        $value = $field->getValue();
 
         return (string) $value->alternativeText;
     }

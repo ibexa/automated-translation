@@ -44,6 +44,18 @@ final class ImageFieldEncoderTest extends TestCase
         yield 'image with alternative text' => [self::createImageValue('A red apple'), true];
         yield 'image without alternative text' => [self::createImageValue(null), false];
         yield 'image with blank alternative text' => [self::createImageValue('   '), false];
+        yield 'image being uploaded with alternative text' => [
+            new Image\Value([
+                'alternativeText' => 'A red apple',
+                'fileName' => 'apple.png',
+                'inputUri' => '/tmp/apple.png',
+            ]),
+            true,
+        ];
+        yield 'image without file but with alternative text' => [
+            new Image\Value(['alternativeText' => 'A red apple']),
+            false,
+        ];
         yield 'text line' => [new TextLine\Value('A red apple'), false];
     }
 
